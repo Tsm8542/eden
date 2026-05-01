@@ -1,0 +1,93 @@
+{% extends "admin/college_admin_sidebar.html" %}
+
+{% block title %}Manage Students{% endblock %}
+{% block page_title %}Manage Students{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <!-- Search & Filters -->
+    <form method="GET" class="row g-3 align-items-center mb-4">
+        <div class="col-md-3">
+            <input type="text" name="search" class="form-control" placeholder="Search by name, PRN or email" value="{{ request.args.get('search', '') }}">
+        </div>
+        <div class="col-md-2">
+            <select name="department" class="form-select">
+                <option value="">All Departments</option>
+                {% for department in departments %}
+                    <option value="{{ department.id }}" {% if department.id == request.args.get('department') %}selected{% endif %}>{{ department.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="year" class="form-select">
+                <option value="">Year</option>
+                <option value="1" {% if request.args.get('year') == '1' %}selected{% endif %}>1</option>
+                <option value="2" {% if request.args.get('year') == '2' %}selected{% endif %}>2</option>
+                <option value="3" {% if request.args.get('year') == '3' %}selected{% endif %}>3</option>
+                <option value="4" {% if request.args.get('year') == '4' %}selected{% endif %}>4</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="status" class="form-select">
+                <option value="">Status</option>
+                <option value="Active" {% if request.args.get('status') == 'Active' %}selected{% endif %}>Active</option>
+                <option value="Graduated" {% if request.args.get('status') == 'Graduated' %}selected{% endif %}>Graduated</option>
+                <option value="Dropped" {% if request.args.get('status') == 'Dropped' %}selected{% endif %}>Dropped</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Filter</button>
+        </div>
+    </form>
+
+    <!-- Student Table -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Student Records</h5>
+            <a href="{{ url_for('routes.add_student') }}" class="btn btn-success btn-sm">+ Add New Student</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Photo</th>
+                        <th>Name</th>
+                        <th>College PRN</th>
+                        <th>Department</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td><img src="{{ url_for('static', filename='uploads/photos/' + student.photo) }}" width="40" height="40" class="rounded-circle"></td>
+                        <td>{{ student.first_name }} {{ student.middle_name }} {{ student.last_name }}</td>
+                        <td>{{ student.college_prn }}</td>
+                        <td>{{ student.department_name }}</td>
+                        <td>{{ student.email_id }}</td>
+                        <td>
+                            <span class="badge bg-{{ 'success' if student.status == 'active' else 'secondary' }}">
+                                {{ student.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('routes.view_student', student_id=student.id) }}" class="btn btn-sm btn-primary">View</a>
+                            <a href="{{ url_for('routes.edit_student', student_id=student.id) }}" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="{ url_for('routes.delete_student', student_id=student.id) }}" class="btn btn-sm btn-danger"
+                               onclick="return confirm('Are you sure you want to delete this student?');">Delete</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">No student records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

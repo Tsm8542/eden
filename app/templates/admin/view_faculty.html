@@ -1,0 +1,136 @@
+{% extends "admin/college_admin_sidebar.html" %}
+{% block title %}View Faculty{% endblock %}
+{% block page_title %}View Faculty{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4 mb-5">
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Faculty Details</h5>
+        </div>
+        <div class="card-body">
+            <!-- Personal Info -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">First Name</label>
+                    <input type="text" class="form-control" value="{{ faculty.first_name }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Middle Name</label>
+                    <input type="text" class="form-control" value="{{ faculty.middle_name }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" class="form-control" value="{{ faculty.last_name }}" disabled>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="text" class="form-control" value="{{ faculty.dob }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Gender</label>
+                    <input type="text" class="form-control" value="{{ faculty.gender }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Photo</label><br>
+                    <img src="{{ url_for('static', filename='uploads/photos/' + faculty.photo) }}" class="img-fluid rounded-circle" width="100">
+                </div>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="text" class="form-control" value="{{ faculty.email }}" disabled>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Mobile</label>
+                    <input type="text" class="form-control" value="{{ faculty.mobile }}" disabled>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 mb-3">
+                    <label class="form-label">Address</label>
+                    <input type="text" class="form-control" value="{{ faculty.address }}" disabled>
+                </div>
+            </div>
+
+            <!-- Emergency Contact Details -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Emergency Contact Name</label>
+                    <input type="text" class="form-control" value="{{ faculty.emergency_contact_name }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Relation</label>
+                    <input type="text" class="form-control" value="{{ faculty.emergency_contact_relation }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Contact Number</label>
+                    <input type="text" class="form-control" value="{{ faculty.emergency_contact_number }}" disabled>
+                </div>
+            </div>
+
+            <!-- Employment Details -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Employee ID</label>
+                    <input type="text" class="form-control" value="{{ faculty.employee_id }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Designation</label>
+                    <input type="text" class="form-control" value="{{ faculty.designation }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Department</label>
+                    <input type="text" class="form-control" value="{{ faculty.department_name }}" disabled>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Date of Joining</label>
+                    <input type="text" class="form-control" value="{{ faculty.date_of_joining }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Employment Status</label>
+                    <input type="text" class="form-control" value="{{ faculty.employment_status }}" disabled>
+                </div>
+            </div>
+
+            <!-- Academic & Professional Background -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Qualification</label>
+                    <input type="text" class="form-control" value="{{ faculty.qualification }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Specialization</label>
+                    <input type="text" class="form-control" value="{{ faculty.specialization }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Experience (Years)</label>
+                    <input type="text" class="form-control" value="{{ faculty.experience_years }}" disabled>
+                </div>
+            </div>
+
+            <!-- IDs and Documents -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Aadhar Number</label>
+                    <input type="text" class="form-control" value="{{ faculty.aadhar_no }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">PAN Number</label>
+                    <input type="text" class="form-control" value="{{ faculty.pan_no }}" disabled>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-end mt-4">
+        <a href="{{ url_for('routes.manage_faculty') }}" class="btn btn-primary">Back to Manage Faculty</a>
+    </div>
+</div>
+{% endblock %}

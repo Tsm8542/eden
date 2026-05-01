@@ -1,0 +1,67 @@
+{% extends "admin/college_admin_sidebar.html" %}
+{% block title %}Manage Parents{% endblock %}
+{% block page_title %}Manage Parents{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <!-- Search -->
+    <form method="GET" class="row g-3 align-items-center mb-4">
+        <div class="col-md-4">
+            <input type="text" name="search" class="form-control" placeholder="Search by name or mobile number" value="{{ request.args.get('search', '') }}">
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+        </div>
+    </form>
+
+    <!-- Parents Table -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Parent Records</h5>
+            <a href="{ url_for('routes.add_parent') }}" class="btn btn-success btn-sm">+ Add New Parent</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Photo</th>
+                        <th>Name</th>
+                        <th>Mobile Number</th>
+                        <th>Email</th>
+                        <th>Occupation</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for parent in parent_list %}
+                    <tr>
+                        <td>
+                            {% if parent.photo %}
+                                <img src="{{ url_for('static', filename='uploads/photos/' + parent.photo) }}" width="40" height="40" class="rounded-circle">
+                            {% else %}
+                                <img src="{{ url_for('static', filename='uploads/photos/default.png') }}" width="40" height="40" class="rounded-circle">
+                            {% endif %}
+                        </td>
+                        <td>{{ parent.first_name }} {{ parent.middle_name }} {{ parent.last_name }}</td>
+                        <td>{{ parent.mobile_number }}</td>
+                        <td>{{ parent.email }}</td>
+                        <td>{{ parent.occupation }}</td>
+                        <td>
+                            <a href="{{ url_for('routes.view_parent', parent_id=parent.id) }}" class="btn btn-sm btn-primary">View</a>
+                            <a href="{{ url_for('routes.edit_parent', parent_id=parent.id) }}" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="{{ url_for('routes.delete_parent', parent_id=parent.id) }}" class="btn btn-sm btn-danger"
+                               onclick="return confirm('Are you sure you want to delete this parent record?');">Delete</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">No parent records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

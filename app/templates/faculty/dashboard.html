@@ -1,0 +1,98 @@
+{% extends 'faculty/sidebar.html' %}
+
+{% block content %}
+<div class="container-fluid" style="max-height: calc(100vh - 80px); overflow-y: auto; padding-bottom: 2rem;">
+    <h2 class="mb-4">Welcome, {{ faculty_name }}</h2>
+    <p class="lead">Manage your academic responsibilities from one place.</p>
+
+    <div class="row g-4">
+        <!-- Profile -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">👤 Your Profile</h5>
+                    <p class="card-text">View or update your faculty profile information.</p>
+                    <a href="#" class="btn btn-dark ">View profile</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Courses -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">📚 Manage Courses</h5>
+                    <p class="card-text">Check or assign subjects you're handling.</p>
+                    <a href="#" class="btn btn-primary ">Manage Course</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attendance -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">📅 Attendance Approval</h5>
+                    <p class="card-text">Approve lecture and lab attendance for your classes.</p>
+                    <a href="#" class="btn btn-success ">Authorize</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Study Materials -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">📄 Study Materials</h5>
+                    <p class="card-text">Upload notes, slides, and references for students.</p>
+                    <a href="#" class="btn btn-info ">Create</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assignments / Experiments -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">📝 Assignments</h5>
+                    <p class="card-text">Create, assign, and review student assignments or experiments.</p>
+                    <a href="#" class="btn btn-warning ">Create New</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exam Marks -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">🧮 Exam Marks Entry</h5>
+                    <p class="card-text">Enter internal (IAE), external (ESE), and term work scores.</p>
+                    <a href="#" class="btn btn-danger ">Enter Marks</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Optional Communication -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">📢 Announcements</h5>
+                    <p class="card-text">Send important updates and notifications to your students.</p>
+                    <a href="#" class="btn btn-secondary ">View notifications</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logout -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-danger">
+                <div class="card-body">
+                    <h5 class="card-title">🚪 Logout</h5>
+                    <p class="card-text">End your current session securely.</p>
+                    <a href="{{ url_for('routes.faculty_logout') }}" class="btn btn-outline-danger">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

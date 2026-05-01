@@ -1,0 +1,61 @@
+body {
+    background: #f5f6fa;
+    margin: 0;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.input-group {
+    position: relative;
+}
+
+#togglePassword {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: transparent;
+    border: none;
+    color: #495057; /* Make sure the icon is visible */
+    font-size: 1.2rem;
+    cursor: pointer; /* Add pointer cursor to indicate it's clickable */
+    z-index: 10;
+}
+
+#eyeIcon {
+    color: #495057; /* Set the icon color */
+    font-size: 1.2rem;
+}
+
+.alert {
+    margin-top: 10px;
+}
+
+button:focus, input:focus {
+    outline: none;
+}
+
+.d-flex {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.mt-3 {
+    margin-top: 1rem;
+}
+
+.mt-5 {
+    margin-top: 3rem;
+}
+
+.text-center {
+    text-align: center;
+}

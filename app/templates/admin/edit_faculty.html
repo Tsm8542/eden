@@ -1,0 +1,157 @@
+{% extends "admin/college_admin_sidebar.html" %}
+{% block title %}Edit Faculty{% endblock %}
+{% block page_title %}Edit Faculty{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4 mb-5">
+    <form method="POST" action="{{ url_for('routes.update_faculty', faculty_id=faculty.id) }}" enctype="multipart/form-data">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Edit Faculty Details</h5>
+            </div>
+            <div class="card-body">
+
+                <!-- Personal Info -->
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">First Name</label>
+                        <input type="text" name="first_name" class="form-control" value="{{ faculty.first_name }}" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Middle Name</label>
+                        <input type="text" name="middle_name" class="form-control" value="{{ faculty.middle_name }}">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" name="last_name" class="form-control" value="{{ faculty.last_name }}" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Date of Birth</label>
+                        <input type="date" name="dob" class="form-control" value="{{ faculty.dob }}">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Gender</label>
+                        <select name="gender" class="form-control">
+                            <option value="">Select</option>
+                            <option value="Male" {% if faculty.gender == 'Male' %}selected{% endif %}>Male</option>
+                            <option value="Female" {% if faculty.gender == 'Female' %}selected{% endif %}>Female</option>
+                            <option value="Other" {% if faculty.gender == 'Other' %}selected{% endif %}>Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Photo</label><br>
+                        <input type="file" name="photo" class="form-control">
+                        {% if faculty.photo %}
+                            <img src="{{ url_for('static', filename='uploads/photos/' + faculty.photo) }}" class="img-thumbnail mt-2" width="100">
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control" value="{{ faculty.email }}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Mobile</label>
+                        <input type="text" name="mobile" class="form-control" value="{{ faculty.mobile }}">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <input type="text" name="address" class="form-control" value="{{ faculty.address }}">
+                </div>
+
+                <!-- Emergency Contact -->
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Emergency Contact Name</label>
+                        <input type="text" name="emergency_contact_name" class="form-control" value="{{ faculty.emergency_contact_name }}">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Relation</label>
+                        <input type="text" name="emergency_contact_relation" class="form-control" value="{{ faculty.emergency_contact_relation }}">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Contact Number</label>
+                        <input type="text" name="emergency_contact_number" class="form-control" value="{{ faculty.emergency_contact_number }}">
+                    </div>
+                </div>
+
+                <!-- Employment Details -->
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Employee ID</label>
+                        <input type="text" name="employee_id" class="form-control" value="{{ faculty.employee_id }}" readonly>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Designation</label>
+                        <input type="text" name="designation" class="form-control" value="{{ faculty.designation }}" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Department</label>
+                        <select name="department_id" class="form-control" required>
+                            <option value="">Select Department</option>
+                            {% for dept in departments %}
+                                <option value="{{ dept.id }}" {% if dept.id == faculty.department_id %}selected{% endif %}>{{ dept.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Date of Joining</label>
+                        <input type="date" name="date_of_joining" class="form-control" value="{{ faculty.date_of_joining }}">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Employment Status</label>
+                        <select name="employment_status" class="form-control">
+                            <option value="Active" {% if faculty.employment_status == 'Active' %}selected{% endif %}>Active</option>
+                            <option value="Inactive" {% if faculty.employment_status == 'Inactive' %}selected{% endif %}>Inactive</option>
+                            <option value="On Leave" {% if faculty.employment_status == 'On Leave' %}selected{% endif %}>On Leave</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Qualifications -->
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Qualification</label>
+                        <input type="text" name="qualification" class="form-control" value="{{ faculty.qualification }}">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Specialization</label>
+                        <input type="text" name="specialization" class="form-control" value="{{ faculty.specialization }}">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Experience (Years)</label>
+                        <input type="number" name="experience_years" class="form-control" value="{{ faculty.experience_years }}">
+                    </div>
+                </div>
+
+                <!-- IDs -->
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Aadhar Number</label>
+                        <input type="text" name="aadhar_no" class="form-control" value="{{ faculty.aadhar_no }}">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">PAN Number</label>
+                        <input type="text" name="pan_no" class="form-control" value="{{ faculty.pan_no }}">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-end mt-4">
+            <button type="submit" class="btn btn-success">Update Faculty</button>
+            <a href="{{ url_for('routes.manage_faculty') }}" class="btn btn-secondary ms-2">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

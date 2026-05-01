@@ -1,0 +1,137 @@
+{% extends "admin/sidebar.html" %}
+{% block content %}
+<div class="container mt-4 mb-5">
+    <h2 class="mb-4">Add New Course</h2>
+    <form method="POST" action="{{ url_for('routes.add_course') }}">
+        <!-- Course Details -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Course Details</legend>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="code" class="form-label">Course Code *</label>
+                    <input type="text" class="form-control" name="code" id="code" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="name" class="form-label">Course Name *</label>
+                    <input type="text" class="form-control" name="name" id="name" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="scheme_id" class="form-label">Scheme *</label>
+                    <select class="form-select" name="scheme_id" id="scheme_id" required>
+                        {% for scheme in schemes %}
+                            <option value="{{ scheme.id }}">{{ scheme.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Type and Credits -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Type and Credits</legend>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="type" class="form-label">Course Type *</label>
+                    <select class="form-select" name="type" id="type" required>
+                        <option value="Theory">Theory</option>
+                        <option value="Lab">Lab</option>
+                        <option value="Project">Project</option>
+                        <option value="Seminar">Seminar</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="credit" class="form-label">Credit *</label>
+                    <input type="number" class="form-control" name="credit" id="credit" required>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Marks and Hours -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Marks and Hours</legend>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="lecture_hours" class="form-label">Lecture Hours</label>
+                    <input type="number" class="form-control" name="lecture_hours" id="lecture_hours">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="practical_hours" class="form-label">Practical Hours</label>
+                    <input type="number" class="form-control" name="practical_hours" id="practical_hours">
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Marks (Internal, External, etc.) -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Marks Information</legend>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="internal_marks" class="form-label">Internal Marks</label>
+                    <input type="number" class="form-control" name="internal_marks" id="internal_marks">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="external_marks" class="form-label">External Marks</label>
+                    <input type="number" class="form-control" name="external_marks" id="external_marks">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="practical_marks" class="form-label">Practical Marks</label>
+                    <input type="number" class="form-control" name="practical_marks" id="practical_marks">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="oral_marks" class="form-label">Oral Marks</label>
+                    <input type="number" class="form-control" name="oral_marks" id="oral_marks">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="term_work_marks" class="form-label">Term Work Marks</label>
+                    <input type="number" class="form-control" name="term_work_marks" id="term_work_marks">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="total_marks" class="form-label">Total Marks</label>
+                    <input type="number" class="form-control" name="total_marks" id="total_marks">
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Department, Year, Semester -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Department, Year and Semester</legend>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="department_id" class="form-label">Department *</label>
+                    <select class="form-select" name="department_id" id="department_id" required>
+                        {% for dept in departments %}
+                            <option value="{{ dept.id }}">{{ dept.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="year" class="form-label">Year *</label>
+                    <input type="number" class="form-control" name="year" id="year" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="semester" class="form-label">Semester *</label>
+                    <input type="number" class="form-control" name="semester" id="semester" required>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Status -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Status</legend>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="status" class="form-label">Course Status</label>
+                    <select class="form-select" name="status" id="status">
+                        <option value="Active" selected>Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+
+        <div class="text-end">
+            <button type="submit" class="btn btn-success">Add Course</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "admin/sidebar.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Edit {{ account_type.replace('_', ' ').title() }} Account</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">{{ fk_column.replace('_', ' ').title() }}</label>
+            <input type="number" name="{{ fk_column }}" class="form-control" value="{{ account[fk_column] }}" required disabled>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" value="{{ account.username }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">New Password (leave blank to keep current)</label>
+            <input type="password" name="password" class="form-control">
+        </div>
+
+        <div class="form-check mb-3">
+            <input type="checkbox" name="is_active" class="form-check-input" id="activeCheck" {% if account.is_active %}checked{% endif %}>
+            <label class="form-check-label" for="activeCheck">Active</label>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Created At</label>
+            <input type="datetime-local" name="created_at" class="form-control"
+                   value="{{ account.created_at|replace(' ', 'T') }}" required disabled>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update Account</button>
+        <a href="{{ url_for('routes.manage_accounts') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

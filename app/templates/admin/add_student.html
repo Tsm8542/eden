@@ -1,0 +1,236 @@
+{% extends "admin/college_admin_sidebar.html" %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <h2 class="mb-4">Add New Student</h2>
+    <form method="POST" action="{{ url_for('routes.add_student') }}">
+        <!-- Personal Information -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Personal Information</legend>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="first_name" class="form-label">First Name *</label>
+                    <input type="text" class="form-control" name="first_name" id="first_name" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="middle_name" class="form-label">Middle Name</label>
+                    <input type="text" class="form-control" name="middle_name" id="middle_name">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="last_name" class="form-label">Last Name *</label>
+                    <input type="text" class="form-control" name="last_name" id="last_name" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <label for="date_of_birth" class="form-label">Date of Birth *</label>
+                    <input type="date" class="form-control" name="date_of_birth" id="date_of_birth" required>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="gender" class="form-label">Gender</label>
+                    <select class="form-select" name="gender" id="gender">
+                        <option value="" selected disabled>Choose</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="blood_group" class="form-label">Blood Group</label>
+                    <input type="text" class="form-control" name="blood_group" id="blood_group">
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="photo" class="form-label">Photo (URL)</label>
+                    <input type="text" class="form-control" name="photo" id="photo">
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Mailing Details -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Contact Details</legend>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="mobile_number" class="form-label">Mobile Number *</label>
+                    <input type="text" class="form-control" name="mobile_number" id="mobile_number" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="landline_number" class="form-label">Landline Number</label>
+                    <input type="text" class="form-control" name="landline_number" id="landline_number">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="email_id" class="form-label">Email *</label>
+                    <input type="email" class="form-control" name="email_id" id="email_id" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="address_building" class="form-label">Building</label>
+                    <input type="text" class="form-control" name="address_building" id="address_building">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="address_street" class="form-label">Street</label>
+                    <input type="text" class="form-control" name="address_street" id="address_street">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="address_landmark" class="form-label">Landmark</label>
+                    <input type="text" class="form-control" name="address_landmark" id="address_landmark">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="address_city" class="form-label">City</label>
+                    <input type="text" class="form-control" name="address_city" id="address_city">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="address_district" class="form-label">District</label>
+                    <input type="text" class="form-control" name="address_district" id="address_district">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="pin_code" class="form-label">Pin Code</label>
+                    <input type="text" class="form-control" name="pin_code" id="pin_code">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="address_state" class="form-label">State</label>
+                    <input type="text" class="form-control" name="address_state" id="address_state">
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Emergency Contact -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Emergency Contact</legend>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="emergency_contact_name" class="form-label">Name</label>
+                    <input type="text" class="form-control" name="emergency_contact_name" id="emergency_contact_name">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="emergency_contact_relation" class="form-label">Relation</label>
+                    <input type="text" class="form-control" name="emergency_contact_relation" id="emergency_contact_relation">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="emergency_contact_number" class="form-label">Contact Number</label>
+                    <input type="text" class="form-control" name="emergency_contact_number" id="emergency_contact_number">
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Academic Background -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Academic Background</legend>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="previous_board" class="form-label">Previous Board</label>
+                    <input type="text" class="form-control" name="previous_board" id="previous_board">
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="previous_percentage" class="form-label">Percentage (%)</label>
+                    <input type="number" step="0.01" class="form-control" name="previous_percentage" id="previous_percentage">
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="previous_attempts" class="form-label">Attempts</label>
+                    <input type="number" class="form-control" name="previous_attempts" id="previous_attempts">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="entrance_exam_score" class="form-label">Entrance Exam Score</label>
+                <input type="text" class="form-control" name="entrance_exam_score" id="entrance_exam_score">
+            </div>
+        </fieldset>
+
+        <!-- Proofs -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Proofs</legend>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="aadhar_number" class="form-label">Aadhar Number</label>
+                    <input type="text" class="form-control" name="aadhar_number" id="aadhar_number">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="qualification_documents" class="form-label">Qualification Documents (URL)</label>
+                    <input type="text" class="form-control" name="qualification_documents" id="qualification_documents">
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Admission Info -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Admission Details</legend>
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <label for="admission_year" class="form-label">Admission Year *</label>
+                    <input type="number" class="form-control" name="admission_year" id="admission_year" required>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="current_year" class="form-label">Current Year</label>
+                    <input type="number" class="form-control" name="current_year" id="current_year">
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="current_semester" class="form-label">Semester</label>
+                    <input type="number" class="form-control" name="current_semester" id="current_semester">
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="status" class="form-label">Status</label>
+                    <select class="form-select" name="status" id="status">
+                        <option value="active">Active</option>
+                        <option value="graduated">Graduated</option>
+                        <option value="dropped">Dropped</option>
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- University & College -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">University & College</legend>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="university_prn" class="form-label">University PRN</label>
+                    <input type="text" class="form-control" name="university_prn" id="university_prn">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="abcapaar_id" class="form-label">ABC ID</label>
+                    <input type="text" class="form-control" name="abcapaar_id" id="abcapaar_id">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="college_prn" class="form-label">College PRN *</label>
+                    <input type="text" class="form-control" name="college_prn" id="college_prn" required>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="department_id" class="form-label">Department *</label>
+                <select class="form-select" name="department_id" id="department_id" required>
+                    {% for dept in departments %}
+                        <option value="{{ dept.id }}">{{ dept.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </fieldset>
+
+        <!-- Extra Info -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Other Information</legend>
+            <div class="mb-3">
+                <label for="scholarship_details" class="form-label">Scholarship Details</label>
+                <textarea class="form-control" name="scholarship_details" id="scholarship_details"></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="extracurricular_activities" class="form-label">Extra Curricular Activities</label>
+                <textarea class="form-control" name="extracurricular_activities" id="extracurricular_activities"></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="nationality" class="form-label">Nationality</label>
+                <input type="text" class="form-control" name="nationality" id="nationality">
+            </div>
+        </fieldset>
+
+        <div class="text-end">
+            <button type="submit" class="btn btn-primary">Add Student</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

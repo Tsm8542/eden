@@ -1,0 +1,55 @@
+{% extends "admin/college_admin_sidebar.html" %}
+{% block title %}View Non-Teaching Staff{% endblock %}
+{% block page_title %}View Non-Teaching Staff{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Non-Teaching Staff Details</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <!-- Personal Info -->
+                <div class="col-md-4 mb-3"><strong>Employee ID:</strong> {{ staff.employee_id }}</div>
+                <div class="col-md-4 mb-3"><strong>Name:</strong> {{ staff.first_name }} {{ staff.middle_name }} {{ staff.last_name }}</div>
+                <div class="col-md-4 mb-3"><strong>Gender:</strong> {{ staff.gender }}</div>
+                <div class="col-md-4 mb-3"><strong>Date of Birth:</strong> {{ staff.dob }}</div>
+                <div class="col-md-4 mb-3"><strong>Email:</strong> {{ staff.email }}</div>
+                <div class="col-md-4 mb-3"><strong>Mobile:</strong> {{ staff.mobile_number }}</div>
+                <div class="col-md-4 mb-3"><strong>Address:</strong> {{ staff.address }}</div>
+                <div class="col-md-4 mb-3"><strong>Designation:</strong> {{ staff.designation }}</div>
+                <div class="col-md-4 mb-3"><strong>Qualification:</strong> {{ staff.qualification }}</div>
+
+                <!-- Emergency Contact -->
+                <div class="col-md-4 mb-3"><strong>Emergency Contact Name:</strong> {{ staff.emergency_contact_name }}</div>
+                <div class="col-md-4 mb-3"><strong>Relation:</strong> {{ staff.emergency_contact_relation }}</div>
+                <div class="col-md-4 mb-3"><strong>Contact Number:</strong> {{ staff.emergency_contact_number }}</div>
+
+                <!-- Department & Manager -->
+                <div class="col-md-4 mb-3"><strong>Department:</strong> {{ department_name }}</div>
+                <div class="col-md-4 mb-3"><strong>Manager:</strong> {{ manager_name or '—' }}</div>
+
+                <!-- Employment -->
+                <div class="col-md-4 mb-3"><strong>Date of Joining:</strong> {{ staff.date_of_joining }}</div>
+                <div class="col-md-4 mb-3"><strong>Status:</strong> {{ staff.status }}</div>
+                <div class="col-md-4 mb-3"><strong>Employment Type:</strong> {{ staff.employment_type }}</div>
+
+                <!-- Proof & Photo -->
+                <div class="col-md-6 mb-3"><strong>Proof Document:</strong> {{ staff.proof }}</div>
+                <div class="col-md-6 mb-3">
+                    <strong>Photo:</strong><br>
+                    {% if staff.photo %}
+                        <img src="{{ url_for('static', filename='uploads/photos/' ~ staff.photo) }}" alt="Staff Photo" class="img-thumbnail" width="150">
+                    {% else %}
+                        <span>No photo uploaded</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-end mt-4">
+        <a href="{{ url_for('routes.manage_non_teaching_staff') }}" class="btn btn-secondary">Back</a>
+    </div>
+</div>
+{% endblock %}

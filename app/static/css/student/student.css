@@ -1,0 +1,26 @@
+#sidebar {
+    width: 270px;
+}
+
+#page-content-wrapper {
+    flex-grow: 1;
+    overflow-x: hidden;
+}
+
+.gradient-card {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.gradient-card:hover {
+    transform: translateY(-5px);
+}
+
+.bg-attendance { background: linear-gradient(to right, #f7971e, #ffd200); }
+.bg-marks { background: linear-gradient(to right, #00c6ff, #0072ff); }
+.bg-assignments { background: linear-gradient(to right, #00b09b, #96c93d); }
+.bg-notes { background: linear-gradient(to right, #fc4a1a, #f7b733); }
+.bg-comm { background: linear-gradient(to right, #8e2de2, #4a00e0); }
+

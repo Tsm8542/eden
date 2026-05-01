@@ -1,0 +1,181 @@
+{% extends "admin/sidebar.html" %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <h2 class="mb-4">Manage Accounts</h2>
+
+    <!-- Admin Accounts -->
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Admin Accounts</h5>
+            <a href="{{ url_for('routes.add_account', account_type='admin') }}" class="btn btn-success btn-sm">+ Create Account</a>
+        </div>
+        <div class="card-body">
+            {% if admin_accounts %}
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Admin Name</th>
+                            <th>Username</th>
+                            <th>Status</th>
+                            <th>Created At</th>
+                            <th>Updated At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for account in admin_accounts %}
+                            <tr>
+                                <td>{{ account.id }}</td>
+                                <td>{{ account.admin_name }}</td>
+                                <td>{{ account.username }}</td>
+                                <td>{{ 'Active' if account.is_active else 'Inactive' }}</td>
+                                <td>{{ account.created_at }}</td>
+                                <td>{{ account.updated_at }}</td>
+                                <td>
+                                    <a href="{ url_for('routes.edit_account', account_id=account.id) }}" class="btn btn-sm btn-primary">Edit</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No admin accounts found.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Non-Teaching Staff Accounts -->
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Non Teaching Staff Accounts</h5>
+            <a href="{{ url_for('routes.add_account', account_type='non_teaching') }}" class="btn btn-success btn-sm">+ Create Account</a>
+        </div>
+        <div class="card-body">
+            {% if non_teaching_accounts %}
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Status</th>
+                            <th>Created At</th>
+                            <th>Updated At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for account in non_teaching_accounts %}
+                            <tr>
+                                <td>{{ account.id }}</td>
+                                <td>{{ account.non_teaching_name }}</td>
+                                <td>{{ account.username }}</td>
+                                <td>{{ 'Active' if account.is_active else 'Inactive' }}</td>
+                                <td>{{ account.created_at }}</td>
+                                <td>{{ account.updated_at }}</td>
+                                <td>
+                                    <a href="{ url_for('routes.edit_account', account_id=account.id) }}" class="btn btn-sm btn-primary">Edit</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No non-teaching staff accounts found.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Faculty Accounts -->
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Faculty Accounts</h5>
+            <a href="{{ url_for('routes.add_account', account_type='faculty') }}" class="btn btn-success btn-sm">+ Create Account</a>
+        </div>
+        <div class="card-body">
+            {% if faculty_accounts %}
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Created At</th>
+                            <th>Updated At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for account in faculty_accounts %}
+                            <tr>
+                                <td>{{ account.id }}</td>
+                                <td>{{ account.faculty_name }}</td>
+                                <td>{{ account.username }}</td>
+                                <td>{{ account.department_name }}</td>
+                                <td>{{ 'Active' if account.is_active else 'Inactive' }}</td>
+                                <td>{{ account.created_at }}</td>
+                                <td>{{ account.updated_at }}</td>
+                                <td>
+                                    <a href="{{ url_for('routes.edit_account', account_id=account.id,account_type='faculty') }}" class="btn btn-sm btn-primary">Edit</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No faculty accounts found.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Student Accounts -->
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Student Accounts</h5>
+            <a href="{{ url_for('routes.add_account', account_type='student') }}" class="btn btn-success btn-sm">+ Create Account</a>
+        </div>
+        <div class="card-body">
+            {% if student_accounts %}
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Roll No</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Created At</th>
+                            <th>Updated At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for account in student_accounts %}
+                            <tr>
+                                <td>{{ account.id }}</td>
+                                <td>{{ account.student_name }}</td>
+                                <td>{{ account.username }}</td>
+                                <td>{{ account.cprn }}</td>
+                                <td>{{ account.department_name }}</td>
+                                <td>{{ 'Active' if account.is_active else 'Inactive' }}</td>
+                                <td>{{ account.created_at }}</td>
+                                <td>{{ account.updated_at }}</td>
+                                <td>
+                                    <a href="{{ url_for('routes.edit_account', account_id=account.id,account_type='student') }}" class="btn btn-sm btn-primary">Edit</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No student accounts found.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "admin/college_admin_sidebar.html" %}
+{% block title %}Add Department{% endblock %}
+{% block page_title %}Add Department{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">New Department Form</h5>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="code" class="form-label">Department Code</label>
+                        <input type="text" class="form-control" id="code" name="code" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="name" class="form-label">Department Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="hod_id" class="form-label">HOD (Optional)</label>
+                        <select class="form-select" id="hod_id" name="hod_id">
+                            <option value="">-- Select HOD --</option>
+                            {% for person in faculty_list %}
+                                <option value="{{ person.id }}">{{ person.full_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="contact_email" class="form-label">Contact Email</label>
+                        <input type="email" class="form-control" id="contact_email" name="contact_email" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="contact_number" class="form-label">Contact Number</label>
+                    <input type="text" class="form-control" id="contact_number" name="contact_number" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="vision" class="form-label">Vision</label>
+                    <textarea class="form-control" id="vision" name="vision" rows="3" placeholder="Enter department vision..."></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="mission" class="form-label">Mission</label>
+                    <textarea class="form-control" id="mission" name="mission" rows="3" placeholder="Enter department mission..."></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="peo" class="form-label">Program Educational Objectives (PEO)</label>
+                    <textarea class="form-control" id="peo" name="peo" rows="3" placeholder="Enter PEO details..."></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="pso" class="form-label">Program Specific Outcomes (PSO)</label>
+                    <textarea class="form-control" id="pso" name="pso" rows="3" placeholder="Enter PSO details..."></textarea>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a href="{{ url_for('routes.manage_departments') }}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Add Department</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

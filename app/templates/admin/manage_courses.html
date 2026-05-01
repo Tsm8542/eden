@@ -1,0 +1,96 @@
+{% extends "admin/sidebar.html" %}
+{% block title %}Manage Courses{% endblock %}
+{% block page_title %}Manage Courses{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <!-- Search & Filters -->
+    <form method="GET" class="row g-3 align-items-center mb-4">
+        <div class="col-md-3">
+            <input type="text" name="search" class="form-control" placeholder="Search by course name or code">
+        </div>
+        <div class="col-md-2">
+            <select name="department" class="form-select">
+                <option value="">All Departments</option>
+                <!-- dynamically populate departments -->
+                {% for department in departments %}
+                    <option value="{{ department.id }}">{{ department.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="year" class="form-select">
+                <option value="">Year</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="semester" class="form-select">
+                <option value="">Semester</option>
+                <option>1</option>
+                <option>2</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Filter</button>
+        </div>
+    </form>
+
+    <!-- Course Table -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Course Records</h5>
+            <a href="{{ url_for('routes.add_course') }}" class="btn btn-success btn-sm">+ Add New Course</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Name</th>
+                        <th>Department</th>
+                        <th>Scheme</th>
+                        <th>Year</th>
+                        <th>Semester</th>
+                        <th>Credits</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                    <tr>
+                        <td>{{ course.code }}</td>
+                        <td>{{ course.name }}</td>
+                        <td>{{ course.department_name }}</td>
+                        <td>{{ course.scheme_name }}</td>  <!-- Added scheme column -->
+                        <td>{{ course.year }}</td>
+                        <td>{{ course.semester }}</td>
+                        <td>{{ course.credit }}</td>
+                        <td>
+                            <span class="badge bg-{{ 'success' if course.status == 'Active' else 'secondary' }}">
+                                {{ course.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('routes.view_course', course_id=course.id) }}" class="btn btn-sm btn-primary">View</a>
+                            <a href="{{ url_for('routes.edit_course', course_id=course.id) }}" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="{ url_for('routes.delete_course', course_id=course.id) }}" class="btn btn-sm btn-danger"
+                               onclick="return confirm('Are you sure you want to delete this course?');">Delete</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="9" class="text-center text-muted">No course records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

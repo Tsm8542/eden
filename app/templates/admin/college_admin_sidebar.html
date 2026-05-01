@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}College Admin Dashboard{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/admin/college_admin_dashboard.css') }}" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar -->
+
+        <div class="bg-dark text-white p-3" id="sidebar">
+            <h4 class="text-center mb-4">EDEN College Admin</h4>
+            
+            <!-- User Info Section -->
+            <div class="text-center mb-4">
+                <p class="small">Welcome, {{ session['admin_username'] }}</p>
+                <p class="small">Logged in at: {{ session["admin_last_login_ts"] }}</p>
+                <p class="small">IP: {{ session["admin_ip"] }}</p>
+            </div>
+            
+            <!-- Sidebar Navigation -->
+            <ul class="nav flex-column">
+                <!-- Dashboard -->
+                <li class="nav-item">
+                    <a href="{{ url_for('routes.admin_dashboard') }}" class="nav-link text-white">
+                        <i class="fa fa-tachometer-alt me-2"></i> Dashboard
+                    </a>
+                </li>
+                
+                <!-- People Management -->
+                <li class="nav-item">
+                    <a class="nav-link text-white" data-bs-toggle="collapse" href="#peopleMenu" role="button" aria-expanded="false" aria-controls="peopleMenu">
+                        <i class="fa fa-users me-2"></i> People Management
+                    </a>
+                    <div class="collapse" id="peopleMenu">
+                        <ul class="nav flex-column ms-3">
+                            <li class="nav-item"><a href="{{ url_for('routes.manage_students') }}" class="nav-link text-white"><i class="fa fa-user-graduate me-2"></i> Students</a></li>
+                            <li class="nav-item"><a href="{{ url_for('routes.manage_faculty') }}" class="nav-link text-white"><i class="fa fa-chalkboard-teacher me-2"></i> Faculty</a></li>
+                            <li class="nav-item"><a href="{{ url_for('routes.manage_non_teaching_staff') }}" class="nav-link text-white"><i class="fa fa-users-cog me-2"></i> Non-Teaching Staff</a></li>
+                            <li class="nav-item"><a href="{{ url_for('routes.manage_parents') }}" class="nav-link text-white"><i class="fa fa-user-friends me-2"></i> Parents</a></li>
+                        </ul>
+                    </div>
+                </li>
+                
+                <!-- Academic Management -->
+                <li class="nav-item">
+                    <a class="nav-link text-white" data-bs-toggle="collapse" href="#academicMenu" role="button" aria-expanded="false" aria-controls="academicMenu">
+                        <i class="fa fa-book-open me-2"></i> Academic Management
+                    </a>
+                    <div class="collapse" id="academicMenu">
+                        <ul class="nav flex-column ms-3">
+                            <li class="nav-item"><a href="{{ url_for('routes.manage_departments') }}" class="nav-link text-white"><i class="fa fa-building me-2"></i> Departments</a></li>                            
+                            <li class="nav-item"><a href="{{ url_for('routes.manage_schemes') }}" class="nav-link text-white"><i class="fa fa-cogs me-2"></i> Schemes</a></li>
+                            <li class="nav-item"><a href="{{ url_for('routes.manage_courses') }}" class="nav-link text-white"><i class="fa fa-cogs me-2"></i> Courses</a></li>
+                            <li class="nav-item"><a href="{ url_for('routes.manage_academics') }}" class="nav-link text-white"><i class="fa fa-calendar-alt me-2"></i> Subjects & Timetables</a></li>
+                            <li class="nav-item"><a href="{ url_for('routes.manage_results') }}" class="nav-link text-white"><i class="fa fa-clipboard-check me-2"></i> Results & Attendance</a></li>
+                        </ul>
+                    </div>
+                </li>
+                
+                <!-- Finance -->
+                <li class="nav-item">
+                    <a class="nav-link text-white" data-bs-toggle="collapse" href="#financeMenu" role="button" aria-expanded="false" aria-controls="financeMenu">
+                        <i class="fa fa-wallet me-2"></i> Finance
+                    </a>
+                    <div class="collapse" id="financeMenu">
+                        <ul class="nav flex-column ms-3">
+                            <li class="nav-item"><a href="{ url_for('routes.manage_fees') }}" class="nav-link text-white"><i class="fa fa-credit-card me-2"></i> Fees</a></li>
+                            <li class="nav-item"><a href="{ url_for('routes.fee_reports') }}" class="nav-link text-white"><i class="fa fa-file-invoice-dollar me-2"></i> Payments & Reports</a></li>
+                        </ul>
+                    </div>
+                </li>
+                
+                <!-- Communication -->
+                <li class="nav-item">
+                    <a class="nav-link text-white" data-bs-toggle="collapse" href="#communicationMenu" role="button" aria-expanded="false" aria-controls="communicationMenu">
+                        <i class="fa fa-bullhorn me-2"></i> Communication
+                    </a>
+                    <div class="collapse" id="communicationMenu">
+                        <ul class="nav flex-column ms-3">
+                            <li class="nav-item"><a href="{ url_for('routes.manage_circulars') }}" class="nav-link text-white"><i class="fa fa-newspaper me-2"></i> Circulars & Notices</a></li>
+                            <li class="nav-item"><a href="{ url_for('routes.send_notifications') }}" class="nav-link text-white"><i class="fa fa-bell me-2"></i> Notifications</a></li>
+                        </ul>
+                    </div>
+                </li>
+                
+                <!-- Reports -->
+                <li class="nav-item">
+                    <a class="nav-link text-white" data-bs-toggle="collapse" href="#reportMenu" role="button" aria-expanded="false" aria-controls="reportMenu">
+                    <i class="fa fa-chart-line me-2"></i> Analytics & Reports
+                </a>
+                <div class="collapse" id="reportMenu">
+                    <ul class="nav flex-column ms-3">
+                        <li class="nav-item"><a href="{ url_for('routes.student_reports') }}" class="nav-link text-white"><i class="fa fa-users me-2"></i> Student Reports</a></li>
+                        <li class="nav-item"><a href="{ url_for('routes.staff_reports') }}" class="nav-link text-white"><i class="fa fa-chalkboard-teacher me-2"></i> Staff Reports</a></li>
+                        <li class="nav-item"><a href="{ url_for('routes.system_logs') }}" class="nav-link text-white"><i class="fa fa-history me-2"></i> System Logs</a></li>
+                    </ul>
+                </div>
+            </li>
+            
+            <!-- System Settings -->
+            <li class="nav-item">
+                <a class="nav-link text-white" data-bs-toggle="collapse" href="#systemMenu" role="button" aria-expanded="false" aria-controls="systemMenu">
+                    <i class="fa fa-cogs me-2"></i> System & Settings
+                </a>
+                <div class="collapse" id="systemMenu">
+                    <ul class="nav flex-column ms-3">
+                        <li class="nav-item"><a href="{ url_for('routes.manage_admins') }}" class="nav-link text-white"><i class="fa fa-user-shield me-2"></i> Manage Admins</a></li>
+                        <li class="nav-item"><a href="{ url_for('routes.manage_roles') }}" class="nav-link text-white"><i class="fa fa-user-tag me-2"></i> Roles & Permissions</a></li>
+                        <li class="nav-item"><a href="{ url_for('routes.system_settings') }}" class="nav-link text-white"><i class="fa fa-wrench me-2"></i> Settings</a></li>
+                    </ul>
+                </div>
+            </li>
+            
+            <!-- Logout -->
+            <li class="nav-item mt-4">
+                <a href="{{ url_for('routes.admin_logout') }}" class="btn btn-outline-light w-100">Logout</a>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="p-4" id="page-content-wrapper">
+        {% block content %}
+        <!-- This is where page-specific content will be injected -->
+        {% endblock %}
+    </div>
+</div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

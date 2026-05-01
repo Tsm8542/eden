@@ -1,0 +1,211 @@
+{% extends "admin/college_admin_sidebar.html" %} 
+{% block title %}View Student{% endblock %}
+{% block page_title %}View Student{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4 mb-5">
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Student Details</h5>
+        </div>
+        <div class="card-body">
+            <!-- Personal Info -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="first_name" class="form-label">First Name</label>
+                    <input type="text" class="form-control" id="first_name" value="{{ student.first_name }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="middle_name" class="form-label">Middle Name</label>
+                    <input type="text" class="form-control" id="middle_name" value="{{ student.middle_name }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="last_name" class="form-label">Last Name</label>
+                    <input type="text" class="form-control" id="last_name" value="{{ student.last_name }}" disabled>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="date_of_birth" class="form-label">Date of Birth</label>
+                    <input type="text" class="form-control" id="date_of_birth" value="{{ student.date_of_birth }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="gender" class="form-label">Gender</label>
+                    <input type="text" class="form-control" id="gender" value="{{ student.gender }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="blood_group" class="form-label">Blood Group</label>
+                    <input type="text" class="form-control" id="blood_group" value="{{ student.blood_group }}" disabled>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="photo" class="form-label">Photo</label>
+                    <img src="{{ url_for('static', filename='uploads/photos/' + student.photo) }}" class="img-fluid rounded-circle" width="100">
+                </div>
+            </div>
+
+            <!-- Mailing Details -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="address_building" class="form-label">Building</label>
+                    <input type="text" class="form-control" id="address_building" value="{{ student.address_building }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="address_street" class="form-label">Street</label>
+                    <input type="text" class="form-control" id="address_street" value="{{ student.address_street }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="address_landmark" class="form-label">Landmark</label>
+                    <input type="text" class="form-control" id="address_landmark" value="{{ student.address_landmark }}" disabled>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="address_city" class="form-label">City</label>
+                    <input type="text" class="form-control" id="address_city" value="{{ student.address_city }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="address_district" class="form-label">District</label>
+                    <input type="text" class="form-control" id="address_district" value="{{ student.address_district }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="address_state" class="form-label">State</label>
+                    <input type="text" class="form-control" id="address_state" value="{{ student.address_state }}" disabled>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="mobile_number" class="form-label">Mobile Number</label>
+                    <input type="text" class="form-control" id="mobile_number" value="{{ student.mobile_number }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="landline_number" class="form-label">Landline Number</label>
+                    <input type="text" class="form-control" id="landline_number" value="{{ student.landline_number }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="email_id" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email_id" value="{{ student.email_id }}" disabled>
+                </div>
+            </div>
+
+            <!-- Emergency Contact Details -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="emergency_contact_name" class="form-label">Emergency Contact Name</label>
+                    <input type="text" class="form-control" id="emergency_contact_name" value="{{ student.emergency_contact_name }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="emergency_contact_relation" class="form-label">Relation</label>
+                    <input type="text" class="form-control" id="emergency_contact_relation" value="{{ student.emergency_contact_relation }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="emergency_contact_number" class="form-label">Emergency Contact Number</label>
+                    <input type="text" class="form-control" id="emergency_contact_number" value="{{ student.emergency_contact_number }}" disabled>
+                </div>
+            </div>
+
+            <!-- Academic Background -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="previous_board" class="form-label">Previous Board</label>
+                    <input type="text" class="form-control" id="previous_board" value="{{ student.previous_board }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="previous_percentage" class="form-label">Previous Percentage</label>
+                    <input type="text" class="form-control" id="previous_percentage" value="{{ student.previous_percentage }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="previous_attempts" class="form-label">Previous Attempts</label>
+                    <input type="text" class="form-control" id="previous_attempts" value="{{ student.previous_attempts }}" disabled>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="entrance_exam_score" class="form-label">Entrance Exam Score</label>
+                    <input type="text" class="form-control" id="entrance_exam_score" value="{{ student.entrance_exam_score }}" disabled>
+                </div>
+            </div>
+
+            <!-- Proofs -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="aadhar_number" class="form-label">Aadhar Number</label>
+                    <input type="text" class="form-control" id="aadhar_number" value="{{ student.aadhar_number }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="qualification_documents" class="form-label">Qualification Documents</label>
+                    <input type="text" class="form-control" id="qualification_documents" value="{{ student.qualification_documents }}" disabled>
+                </div>
+            </div>
+
+            <!-- Admission Details -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="admission_year" class="form-label">Admission Year</label>
+                    <input type="text" class="form-control" id="admission_year" value="{{ student.admission_year }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="current_year" class="form-label">Current Year</label>
+                    <input type="text" class="form-control" id="current_year" value="{{ student.current_year }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="current_semester" class="form-label">Current Semester</label>
+                    <input type="text" class="form-control" id="current_semester" value="{{ student.current_semester }}" disabled>
+                </div>
+            </div>
+
+            <!-- University Details -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="university_prn" class="form-label">University PRN</label>
+                    <input type="text" class="form-control" id="university_prn" value="{{ student.university_prn }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="abcapaar_id" class="form-label">ABCAPAAR ID</label>
+                    <input type="text" class="form-control" id="abcapaar_id" value="{{ student.abcapaar_id }}" disabled>
+                </div>
+            </div>
+
+            <!-- College Details -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="college_prn" class="form-label">College PRN</label>
+                    <input type="text" class="form-control" id="college_prn" value="{{ student.college_prn }}" disabled>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="department_name" class="form-label">Department</label>
+                    <input type="text" class="form-control" id="department_name" value="{{ student.department_name }}" disabled>
+                </div>
+            </div>
+
+            <!-- Scholarship/Financial Aid Info -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="scholarship_details" class="form-label">Scholarship Details</label>
+                    <textarea class="form-control" id="scholarship_details" rows="3" disabled>{{ student.scholarship_details }}</textarea>
+                </div>
+            </div>
+
+            <!-- Extra-Curricular & Interests -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="extracurricular_activities" class="form-label">Extracurricular Activities</label>
+                    <textarea class="form-control" id="extracurricular_activities" rows="3" disabled>{{ student.extracurricular_activities }}</textarea>
+                </div>
+            </div>
+
+            <!-- Nationality -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="nationality" class="form-label">Nationality</label>
+                    <input type="text" class="form-control" id="nationality" value="{{ student.nationality }}" disabled>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-end mt-4">
+        <a href="{{ url_for('routes.manage_students') }}" class="btn btn-secondary">Back to Manage Students</a>
+    </div>
+</div>
+{% endblock %}

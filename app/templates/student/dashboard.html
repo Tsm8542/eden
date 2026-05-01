@@ -1,0 +1,77 @@
+{% extends 'student/sidebar.html' %}
+
+{% block page_title %}
+    Welcome, {{ session['student_username'] }}
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row g-4">
+        <!-- Profile Overview -->
+        <div class="col-md-4">
+            <div class="card shadow-sm gradient-card text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-user-circle me-2"></i>Profile</h5>
+                    <p class="card-text">View your academic and personal profile.</p>
+                    <a href="{ url_for('routes.student_profile') }}" class="btn btn-outline-light btn-sm">Go</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attendance -->
+        <div class="col-md-4">
+            <div class="card shadow-sm gradient-card text-white bg-attendance">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-calendar-check me-2"></i>Attendance</h5>
+                    <p class="card-text">Track lecture & lab attendance in real-time.</p>
+                    <a href="{ url_for('routes.student_attendance') }}" class="btn btn-outline-light btn-sm">View</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marks -->
+        <div class="col-md-4">
+            <div class="card shadow-sm gradient-card text-white bg-marks">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-chart-line me-2"></i>Marks</h5>
+                    <p class="card-text">Check IAE, ESE & Term Work grades.</p>
+                    <a href="{ url_for('routes.student_marks') }}" class="btn btn-outline-light btn-sm">See Results</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assignments -->
+        <div class="col-md-4">
+            <div class="card shadow-sm gradient-card text-white bg-assignments">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-tasks me-2"></i>Assignments</h5>
+                    <p class="card-text">Download or submit assignments and experiments.</p>
+                    <a href="{ url_for('routes.student_assignments') }}" class="btn btn-outline-light btn-sm">Access</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="col-md-4">
+            <div class="card shadow-sm gradient-card text-white bg-notes">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-book me-2"></i>Study Material</h5>
+                    <p class="card-text">Download class notes & important PDFs.</p>
+                    <a href="{ url_for('routes.student_notes') }}" class="btn btn-outline-light btn-sm">Open</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="col-md-4">
+            <div class="card shadow-sm gradient-card text-white bg-comm">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-comments me-2"></i>Messages</h5>
+                    <p class="card-text">Chat or receive messages from faculty.</p>
+                    <a href="{ url_for('routes.student_messages') }}" class="btn btn-outline-light btn-sm">Inbox</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

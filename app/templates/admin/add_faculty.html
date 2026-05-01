@@ -1,0 +1,154 @@
+{% extends "admin/college_admin_sidebar.html" %}
+{% block content %}
+<div class="container mt-4 mb-5">
+    <h2 class="mb-4">Add New Faculty</h2>
+    <form method="POST" action="{{ url_for('routes.add_faculty') }}">
+        <!-- Basic Details -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Basic Details</legend>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="employee_id" class="form-label">Employee ID *</label>
+                    <input type="text" class="form-control" name="employee_id" id="employee_id" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="first_name" class="form-label">First Name *</label>
+                    <input type="text" class="form-control" name="first_name" id="first_name" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="middle_name" class="form-label">Middle Name</label>
+                    <input type="text" class="form-control" name="middle_name" id="middle_name">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="last_name" class="form-label">Last Name *</label>
+                    <input type="text" class="form-control" name="last_name" id="last_name" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="gender" class="form-label">Gender</label>
+                    <select class="form-select" name="gender" id="gender">
+                        <option disabled selected>Select</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="dob" class="form-label">Date of Birth</label>
+                    <input type="date" class="form-control" name="dob" id="dob">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="photo" class="form-label">Photo (URL)</label>
+                    <input type="text" class="form-control" name="photo" id="photo">
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Contact Info -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Contact Info</legend>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="email" class="form-label">Email *</label>
+                    <input type="email" class="form-control" name="email" id="email" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="mobile" class="form-label">Mobile</label>
+                    <input type="text" class="form-control" name="mobile" id="mobile">
+                </div>
+                <div class="col-md-12 mb-3">
+                    <label for="address" class="form-label">Address</label>
+                    <textarea class="form-control" name="address" id="address" rows="2"></textarea>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Emergency Contact Info -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Emergency Contact</legend>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="emergency_contact_name" class="form-label">Contact Name</label>
+                    <input type="text" class="form-control" name="emergency_contact_name" id="emergency_contact_name">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="emergency_contact_relation" class="form-label">Relation</label>
+                    <input type="text" class="form-control" name="emergency_contact_relation" id="emergency_contact_relation">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="emergency_contact_number" class="form-label">Contact Number</label>
+                    <input type="text" class="form-control" name="emergency_contact_number" id="emergency_contact_number">
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Employment Info -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Employment Info</legend>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="designation" class="form-label">Designation *</label>
+                    <input type="text" class="form-control" name="designation" id="designation" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="department_id" class="form-label">Department *</label>
+                    <select class="form-select" name="department_id" id="department_id" required>
+                        {% for dept in departments %}
+                            <option value="{{ dept.id }}">{{ dept.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="date_of_joining" class="form-label">Date of Joining</label>
+                    <input type="date" class="form-control" name="date_of_joining" id="date_of_joining">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="employment_status" class="form-label">Status</label>
+                    <select class="form-select" name="employment_status" id="employment_status">
+                        <option value="Active" selected>Active</option>
+                        <option value="On Leave">On Leave</option>
+                        <option value="Resigned">Resigned</option>
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Academic Info -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Academic Qualifications</legend>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="qualification" class="form-label">Qualification</label>
+                    <input type="text" class="form-control" name="qualification" id="qualification">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="specialization" class="form-label">Specialization</label>
+                    <input type="text" class="form-control" name="specialization" id="specialization">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="experience_years" class="form-label">Experience (Years)</label>
+                    <input type="number" class="form-control" name="experience_years" id="experience_years">
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Identity Info -->
+        <fieldset class="border rounded-3 p-3 mb-4">
+            <legend class="float-none w-auto px-3">Identity Information</legend>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="aadhar_no" class="form-label">Aadhar No</label>
+                    <input type="text" class="form-control" name="aadhar_no" id="aadhar_no">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="pan_no" class="form-label">PAN No</label>
+                    <input type="text" class="form-control" name="pan_no" id="pan_no">
+                </div>
+            </div>
+        </fieldset>
+
+        <div class="text-end">
+            <button type="submit" class="btn btn-success">Add Faculty</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
